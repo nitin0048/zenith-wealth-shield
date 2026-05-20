@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zenith Cognitive Wealth Shield - An innovative anti-impulse personal finance platform intercepting frictionless spending and building mindful wealth.">
+    <title>Zenith // Cognitive Wealth Shield</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    
+    <!-- Chart.js and Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" crossorigin src="./assets/index-BCQ46L5i.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D5Q0QSVu.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check" class="glow-icon"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">ZENITH</span>
+                    <span class="logo-subtitle">WEALTH SHIELD</span>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#shop" class="nav-item" data-view="shop" id="nav-shop">
+                    <i data-lucide="shopping-bag"></i>
+                    <span>Impulse Emporium</span>
+                </a>
+                <a href="#coach" class="nav-item" data-view="coach" id="nav-coach">
+                    <i data-lucide="brain-circuit"></i>
+                    <span>Cognitive Coach</span>
+                </a>
+                <a href="#settings" class="nav-item" data-view="settings" id="nav-settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-status-card">
+                    <div class="status-indicator online"></div>
+                    <div class="status-info">
+                        <span class="status-label">Shield Status</span>
+                        <span class="status-value">Active & Scanning</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-welcome">
+                    <h1 id="page-title">Behavioral Dashboard</h1>
+                    <p class="text-secondary" id="page-subtitle">Your real-time cognitive resistance analytics.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <!-- Quick Stats Pill -->
+                    <div class="header-stat-pill">
+                        <span class="pill-label">Victory Fund</span>
+                        <span class="pill-value" id="header-victory-balance">$0.00</span>
+                    </div>
+                    <button class="btn btn-primary" id="btn-trigger-manual-urge">
+                        <i data-lucide="plus-circle"></i>
+                        <span>Log Spending Urge</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Views Viewport -->
+            <div class="viewport">
+                
+                <!-- View: Dashboard -->
+                <section id="view-dashboard" class="app-view active">
+                    <!-- Metrics Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card glass-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Victory Fund</span>
+                                <div class="metric-icon-wrapper bg-success-glow">
+                                    <i data-lucide="trending-up" class="text-success"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value text-glow" id="metric-victory-fund">$0.00</div>
+                            <div class="metric-footer">
+                                <span class="text-success" id="metric-victory-growth">+0%</span>
+                                <span class="text-secondary"> diverted from urges</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Freedom Reclaimed</span>
+                                <div class="metric-icon-wrapper bg-info-glow">
+                                    <i data-lucide="clock" class="text-info"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value text-glow" id="metric-freedom-hours">0h 0m</div>
+                            <div class="metric-footer">
+                                <span class="text-info">Working hours</span>
+                                <span class="text-secondary"> saved from labor</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card glass-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Resistance Ratio</span>
+                                <div class="metric-icon-wrapper bg-warn-glow">
+                                    <i data-lucide="shield-alert" class="text-warning"></i>
+                                </div>
+                            </div>
+                            <div class="metric-value text-glow" id="metric-resistance-ratio">0%</div>
+                            <div class="metric-footer">
+                                <span class="text-secondary" id="metric-resistance-sub">0 of 0 decisions resisted</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts & Insights Row -->
+                    <div class="layout-row">
+                        <!-- Chart Card -->
+                        <div class="card-column double glass-card chart-container-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Wealth Growth Projections</h3>
+                                    <p class="card-subtitle">Accumulated savings vs. potential market compound value</p>
+                                </div>
+                                <div class="chart-toggles">
+                                    <button class="btn-toggle active" id="chart-btn-1m">1M</button>
+                                    <button class="btn-toggle" id="chart-btn-6m">6M</button>
+                                    <button class="btn-toggle" id="chart-btn-1y">1Y</button>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="savingsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Behavioral Triggers Insights -->
+                        <div class="card-column glass-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Cognitive Trigger Heatmap</h3>
+                                <p class="card-subtitle">Urges mapped to your emotional state</p>
+                            </div>
+                            <div class="trigger-analysis-list" id="trigger-list">
+                                <!-- Triggers injected dynamically -->
+                                <div class="empty-state">
+                                    <i data-lucide="smile"></i>
+                                    <p>No behavioral data logged yet. Try simulating an impulse purchase!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Decisions Ledger -->
+                    <div class="glass-card ledger-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-title">Shield Decision Ledger</h3>
+                                <p class="card-subtitle">Historical logs of intercepted transactions</p>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="ledger-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Item Description</th>
+                                        <th>Price</th>
+                                        <th>Trigger Mood</th>
+                                        <th>Cost in Work</th>
+                                        <th>Action Taken</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ledger-body">
+                                    <!-- Injected dynamically -->
+                                    <tr>
+                                        <td colspan="6" class="text-center text-secondary py-4">No decisions logged. Visit the Impulse Emporium or log a manual urge.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- View: Shop (Impulse Emporium) -->
+                <section id="view-shop" class="app-view">
+                    <div class="shop-intro">
+                        <h2>The Impulse Emporium</h2>
+                        <p class="text-secondary">A simulated e-commerce catalog featuring highly tempting digital products. Buy one to test the Zenith Interceptor's cognitive firewalls.</p>
+                    </div>
+                    
+                    <div class="shop-grid" id="shop-items-grid">
+                        <!-- Products dynamically rendered -->
+                    </div>
+                </section>
+                
+                <!-- View: Cognitive Coach -->
+                <section id="view-coach" class="app-view">
+                    <div class="coach-layout">
+                        <!-- Left: Coach Sidebar / Insights -->
+                        <div class="coach-sidebar glass-card">
+                            <div class="coach-avatar-large">
+                                <div class="pulse-ring"></div>
+                                <i data-lucide="brain-circuit"></i>
+                            </div>
+                            <h3>Aurelius v1.2</h3>
+                            <p class="coach-title">Cognitive Finance Specialist</p>
+                            <hr class="divider">
+                            <div class="coach-stats">
+                                <div class="coach-stat">
+                                    <span class="stat-num" id="coach-stat-resisted">0</span>
+                                    <span class="stat-lbl">Impulses Prevented</span>
+                                </div>
+                                <div class="coach-stat">
+                                    <span class="stat-num" id="coach-stat-savings">$0</span>
+                                    <span class="stat-lbl">Diverted Wealth</span>
+                                </div>
+                            </div>
+                            <hr class="divider">
+                            <div class="coach-quote-box">
+                                <span class="quote-title">AURELIUS ADVICE:</span>
+                                <p class="quote-text" id="coach-quote">"Wealth is not in having great possessions, but in having few wants. Let's train your cognitive resilience today."</p>
+                            </div>
+                        </div>
+
+                        <!-- Right: Chat Box -->
+                        <div class="coach-chat-container glass-card">
+                            <div class="chat-header">
+                                <div class="chat-header-info">
+                                    <span class="chat-name">Aurelius</span>
+                                    <span class="chat-status"><span class="pulse-dot"></span>Ready to consult</span>
+                                </div>
+                                <button class="btn btn-secondary btn-sm" id="btn-clear-chat">Clear History</button>
+                            </div>
+                            <div class="chat-messages" id="chat-messages-container">
+                                <!-- Messages injected dynamically -->
+                            </div>
+                            <form class="chat-input-form" id="chat-form">
+                                <input type="text" placeholder="Type a message or ask: 'Analyze my spending triggers'..." class="chat-input" id="chat-input-field" autocomplete="off">
+                                <button type="submit" class="btn btn-primary btn-icon">
+                                    <i data-lucide="send"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- View: Settings/Profile -->
+                <section id="view-settings" class="app-view">
+                    <div class="settings-container glass-card">
+                        <h2>Financial Profile Configuration</h2>
+                        <p class="text-secondary mb-6">Modify these settings to fine-tune your Real Cost calculations (hourly work translations and compound interest models).</p>
+                        
+                        <form id="settings-form" class="settings-form-layout">
+                            <div class="form-section">
+                                <h3>Income & Labor Cost</h3>
+                                <div class="form-group">
+                                    <label for="input-hourly-wage">Net Hourly Wage ($)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="dollar-sign"></i>
+                                        <input type="number" id="input-hourly-wage" value="25" min="1" step="0.5" required>
+                                    </div>
+                                    <span class="help-text">Your take-home hourly wage after tax. Used to calculate how many hours you work to buy items.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-work-days">Work Hours per Week</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="calendar"></i>
+                                        <input type="number" id="input-work-hours" value="40" min="1" max="168" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>Future Value Engine</h3>
+                                <div class="form-group">
+                                    <label for="input-savings-yield">Expected Annual Investment Yield (%)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="percent"></i>
+                                        <input type="number" id="input-savings-yield" value="8" min="0" max="100" step="0.1" required>
+                                    </div>
+                                    <span class="help-text">Annual rate of return if money is invested in a broad market index. Used for compound interest forecasts.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="input-target-savings">Monthly Saving Target ($)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="target"></i>
+                                        <input type="number" id="input-target-savings" value="500" min="0" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i data-lucide="save"></i>
+                                    <span>Save Profile Configurations</span>
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="btn-reset-app-data">
+                                    <i data-lucide="trash-2"></i>
+                                    <span>Reset All App Data</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cognitive Cooldown Overlay (The Interceptor Firewall) -->
+    <div class="interceptor-overlay" id="interceptor-modal">
+        <div class="interceptor-window glass-card">
+            <!-- Modal Header -->
+            <div class="interceptor-header">
+                <div class="firewall-badge">
+                    <span class="pulse-dot red"></span>
+                    <span>ZENITH COGNITIVE INTERCEPTOR ACTIVE</span>
+                </div>
+                <div class="item-alert">
+                    Intercepting purchase of: <strong id="intercept-item-name">Supreme Designer Jacket</strong> (<span id="intercept-item-price">$120.00</span>)
+                </div>
+            </div>
+            
+            <!-- Modal Body (Dynamic Steps) -->
+            <div class="interceptor-body">
+                <!-- Step Progress Bar -->
+                <div class="step-progress">
+                    <div class="step-dot active" data-step="1">1. Mood</div>
+                    <div class="step-line"></div>
+                    <div class="step-dot" data-step="2">2. Labor</div>
+                    <div class="step-line"></div>
+                    <div class="step-dot" data-step="3">3. Growth</div>
+                    <div class="step-line"></div>
+                    <div class="step-dot" data-step="4">4. Breath</div>
+                    <div class="step-line"></div>
+                    <div class="step-dot" data-step="5">5. Choice</div>
+                </div>
+
+                <!-- Step Contents -->
+                <div class="steps-container">
+                    
+                    <!-- STEP 1: Mood check-in -->
+                    <div class="step-content active" id="step-content-1">
+                        <h2>Identify Your Spending Trigger</h2>
+                        <p class="text-secondary text-center mb-6">Frictionless buying relies on sudden emotional urges. Why do you want this item *right now*?</p>
+                        
+                        <div class="mood-selection-grid">
+                            <button class="mood-btn" data-mood="Boredom">
+                                <span class="mood-emoji">🥱</span>
+                                <span class="mood-label">Boredom</span>
+                            </button>
+                            <button class="mood-btn" data-mood="Stress">
+                                <span class="mood-emoji">🤯</span>
+                                <span class="mood-label">Stress / Anxiety</span>
+                            </button>
+                            <button class="mood-btn" data-mood="FOMO">
+                                <span class="mood-emoji">⏳</span>
+                                <span class="mood-label">FOMO / Scarcity</span>
+                            </button>
+                            <button class="mood-btn" data-mood="Escapism">
+                                <span class="mood-emoji">🌌</span>
+                                <span class="mood-label">Escapism</span>
+                            </button>
+                            <button class="mood-btn" data-mood="Status">
+                                <span class="mood-emoji">👑</span>
+                                <span class="mood-label">Peer Approval</span>
+                            </button>
+                            <button class="mood-btn" data-mood="Utility">
+                                <span class="mood-emoji">🛠️</span>
+                                <span class="mood-label">Actual Utility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Labor hours conversion -->
+                    <div class="step-content" id="step-content-2">
+                        <h2>Convert Money into Life Hours</h2>
+                        <p class="text-secondary text-center mb-6">Money represents your finite life energy. Here is how much labor this item requires from you:</p>
+                        
+                        <div class="labor-comparison-box">
+                            <div class="labor-stat-container">
+                                <i data-lucide="clock" class="large-icon text-warning"></i>
+                                <div class="labor-hours-value" id="labor-hours-output">4 Hours, 48 Minutes</div>
+                                <p class="labor-subtitle">of active work on a net wage of <span id="labor-wage-ref">$25.00/hr</span></p>
+                            </div>
+                            <div class="labor-comparison-text" id="labor-comparison-desc">
+                                That is roughly equal to half a standard work day.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Future investment forecast -->
+                    <div class="step-content" id="step-content-3">
+                        <h2>The Opportunity Cost of Compound Interest</h2>
+                        <p class="text-secondary text-center mb-6">Buying this item destroys its potential to build security. If you invest this instead, it will grow:</p>
+                        
+                        <div class="compound-projection-visual">
+                            <div class="projection-timeline">
+                                <div class="timeline-node">
+                                    <span class="timeline-year">Today</span>
+                                    <span class="timeline-value text-secondary" id="compound-val-today">$120.00</span>
+                                </div>
+                                <div class="timeline-arrow"></div>
+                                <div class="timeline-node">
+                                    <span class="timeline-year">10 Years</span>
+                                    <span class="timeline-value text-info" id="compound-val-10y">$259.00</span>
+                                </div>
+                                <div class="timeline-arrow"></div>
+                                <div class="timeline-node highlight">
+                                    <span class="timeline-year">20 Years</span>
+                                    <span class="timeline-value text-success" id="compound-val-20y">$559.00</span>
+                                </div>
+                            </div>
+                            <div class="projection-explainer">
+                                Calculated with a compound yield of <span id="compound-rate-ref">8%</span> per annum.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: The dopamine cooling deep breath -->
+                    <div class="step-content" id="step-content-4">
+                        <h2>Cool Down Your Dopamine Loops</h2>
+                        <p class="text-secondary text-center mb-6">Wait just 10 seconds. Sync your breathing with the expanding circle to reset your nervous system.</p>
+                        
+                        <div class="breath-trainer-container">
+                            <div class="breathing-circle-outer">
+                                <div class="breathing-circle-inner" id="breathing-bubble"></div>
+                                <div class="breathing-text" id="breathing-status-text">Inhale...</div>
+                            </div>
+                            <div class="timer-countdown" id="breathing-timer">10</div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: Mindful decision -->
+                    <div class="step-content" id="step-content-5">
+                        <h2>Reclaim Your Power</h2>
+                        <p class="text-secondary text-center mb-6">The dopamine rush has cleared. What will you do with this capital?</p>
+                        
+                        <div class="decision-box">
+                            <div class="decision-option resist-card" id="btn-choice-resist">
+                                <div class="option-header">
+                                    <i data-lucide="shield-check" class="text-success large-icon"></i>
+                                    <h3>Resist & Save</h3>
+                                </div>
+                                <p class="option-desc">Cancel the purchase and immediately sweep the <span class="intercept-price-val">$120.00</span> into your Victory Fund.</p>
+                                <span class="badge badge-success">RECOMMENDED</span>
+                            </div>
+                            
+                            <div class="decision-option allow-card" id="btn-choice-allow">
+                                <div class="option-header">
+                                    <i data-lucide="shopping-cart" class="text-danger large-icon"></i>
+                                    <h3>Proceed to Buy</h3>
+                                </div>
+                                <p class="option-desc">Buy the item. Zenith will log this purchase. Ensure it is a genuine need, not a trigger.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="interceptor-footer">
+                <button class="btn btn-secondary" id="btn-modal-prev" disabled>Back</button>
+                <button class="btn btn-primary" id="btn-modal-next">Next</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Celebration Overlay (Confetti-like particle animation container) -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-card glass-card">
+            <div class="success-icon-wrapper">
+                <i data-lucide="sparkles" class="success-sparkle"></i>
+            </div>
+            <h2>Impulse Defeated!</h2>
+            <p>You successfully redirected <span class="victory-cash" id="success-saved-amount">$120.00</span> into your Impulse Victory Fund.</p>
+            <div class="victory-metric-update">
+                <div>
+                    <span class="lbl">New Victory Balance</span>
+                    <strong class="val" id="success-new-balance">$1,450.00</strong>
+                </div>
+                <div class="divider-v"></div>
+                <div>
+                    <span class="lbl">Labor Hours Reclaimed</span>
+                    <strong class="val text-info" id="success-new-hours">4h 48m</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary w-full mt-4" id="btn-success-close">Return to Dashboard</button>
+        </div>
+    </div>
+
+    <!-- Core App JS -->
+</body>
+</html>
