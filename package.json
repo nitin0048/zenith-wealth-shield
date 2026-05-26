@@ -1,0 +1,17 @@
+{
+  "name": "finflip-middleware-demo",
+  "version": "1.0.0",
+  "description": "Real-time intelligent P2P fraud detection & ledger middleware simulator",
+  "scripts": {
+    "start": "npx -y http-server . -p 3000 -o"
+  },
+  "keywords": [
+    "fintech",
+    "fraud-detection",
+    "middleware",
+    "distributed-ledger",
+    "mfa"
+  ],
+  "author": "Antigravity",
+  "license": "MIT"
+}
